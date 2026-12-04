@@ -1,34 +1,50 @@
-# LosAngeles-Traffic-Prediction
-Los Angeles Traffic Prediction Model using Machine Learning. This project leverages Random Forest and Support Vector Regression algorithms to forecast traffic congestion in Los Angeles based on historical data, weather conditions, and special events. 
-#  Project Description
-This project analyzes and visualizes traffic data in Los Angeles, with a focus on identifying patterns, correlations, and anomalies. The analysis includes advanced techniques such as clustering and logistic regression, along with interactive maps to help in smart traffic management.
-# Features
-Data Cleaning and Preprocessing
-Advanced Analysis: Clustering, Correlation, and Anomaly Detection
-Interactive and Static Visualizations
-Comprehensive Documentation
+# Los Angeles Traffic Data Analysis
 
-# Installation
-To run this project, clone the repository and install the required dependencies.
+An exploratory analysis of traffic location data from Los Angeles. It maps the locations, groups them by position, and flags unusual points. Despite the repository name, it does not train a model that predicts traffic.
+
+## What the notebook does
+
+- Cleans about 11,500 rows from `Traffic_Data.csv` (coordinates, traffic ID, intersection ID, and intersection name) with Pandas.
+- Counts records per intersection and plots the intersections that appear most often.
+- Groups locations with K-Means (5 clusters) and DBSCAN.
+- Flags unusual points with Isolation Forest, with the contamination rate set to 1%.
+- Draws scatter plots, density plots, and correlation heatmaps with Matplotlib and Seaborn.
+- Builds interactive maps with Folium, including marker clusters and a heatmap.
+
+## Files
+
+| File | Contents |
+| --- | --- |
+| `file.ipynb` | The analysis notebook |
+| `Traffic_Data.csv` | The traffic location data |
+| `heatmap_traffic_map.html` | Interactive heatmap |
+| `optimized_traffic_map.html` | Interactive map with clustered markers |
+
+## View the maps
+
+Download either HTML file and open it in a web browser. The clustered marker map is large and can be slow on older machines.
+
+## Run the notebook
+
+```
 git clone https://github.com/adityaanikam/LosAngeles-Traffic-Prediction.git
+cd LosAngeles-Traffic-Prediction
+pip install pandas numpy matplotlib seaborn geopandas scikit-learn folium jupyter
+jupyter notebook file.ipynb
+```
 
-# Deployment
-The project can be deployed by downloading and running the provided html file.
+## Limitations
 
-- Steps:
-Download html file from the repository.
-Open the file in a web browser to view the traffic predictions.
-# Note: The traffic_map.html file works optimally on high-performance machines due to its interactive and resource-intensive visualization features.
-
-# Results
-The analysis revealed significant traffic congestion in certain areas of Los Angeles, particularly during peak hours. Clustering analysis identified key intersections with high incident rates. The visualizations provide clear insights into the traffic patterns.
-
-## Contributing
-Contributions are welcome! Please submit a pull request or open an issue to discuss your ideas.
+- The notebook reads its inputs from a `traffic data/` folder, so `Traffic_Data.csv` has to be placed there first.
+- Some cells use other files (collision records, traffic light shapes, and weather data) that are not included in this repository, so those cells will not run.
+- The data has no timestamps or vehicle counts, so the counts show how often an intersection appears in the file, not how busy it is.
+- The weather section assigns one placeholder date to every row, so it does not support any conclusion about weather and traffic.
 
 ## License
-This project is licensed under the MIT License - see the LICENSE file for details.
 
-## Contact Information
-Maintainer: Aditya Nikam 
+This project is licensed under the MIT License. See the LICENSE file for details.
+
+## Contact
+
+Maintainer: Aditya Nikam
 Email: adityanikam033@gmail.com
